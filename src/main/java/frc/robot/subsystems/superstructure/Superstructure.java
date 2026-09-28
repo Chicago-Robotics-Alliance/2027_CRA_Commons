@@ -4,6 +4,7 @@
 
 package frc.robot.subsystems.superstructure;
 
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import org.littletonrobotics.junction.Logger;
 
@@ -19,6 +20,15 @@ public class Superstructure extends SubsystemBase {
 
   /** Creates a new Superstructure. */
   public Superstructure() {}
+
+  /**
+   * Initializes the default command of the superstructure and all mechanism subsystems.
+   * This should be called while configuring other button binds in RobotContainer.
+   */
+  public void setDefaultCmds() {
+    // Add default commands for other mechanisms here
+    mInstance.setDefaultCommand(new InstantCommand(() -> state = SuperstructureState.IDLE, this));
+  }
 
   @Override
   public void periodic() {

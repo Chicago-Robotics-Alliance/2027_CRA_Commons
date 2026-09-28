@@ -26,6 +26,7 @@ import frc.robot.subsystems.drive.ctre.ModuleIOTalonFX;
 import frc.robot.subsystems.drive.ctre.PhoenixDrive;
 import frc.robot.subsystems.drive.rev.ModuleIOSparkSim;
 import frc.robot.subsystems.drive.rev.SparkDrive;
+import frc.robot.subsystems.superstructure.Superstructure;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -129,6 +130,8 @@ public class RobotContainer {
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   private void configureButtonBindings() {
+    Superstructure.mInstance.setDefaultCmds();
+
     // Default command, normal field-relative drive
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
