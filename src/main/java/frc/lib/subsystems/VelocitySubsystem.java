@@ -80,6 +80,20 @@ public class VelocitySubsystem extends MotorSubsystem {
   }
 
   /**
+   * Gets the last read surface velocity of the subsystem's main motor, if a distance-angle converter is provided.
+   * 
+   * @return Surface velocity of the subsystem, in linear units.
+   * @throws IllegalStateException if no distance-angle converter was provided.
+   */
+  public LinearVelocity getSurfaceVelocity() {
+    if (distanceAngleConverter.isEmpty()) {
+      throw new IllegalStateException(
+          "Cannot get surface velocity without a distance-angle converter.");
+    }
+    return distanceAngleConverter.get().toLinearVelocity(getVelocity());
+  }
+
+  /**
    * Gets whether or not the subsystem is within an acceptable threshold of a provided velocity.
    *
    * @param velocity Velocity to check proximity to, in mechanism units (i.e. accounting for gear
