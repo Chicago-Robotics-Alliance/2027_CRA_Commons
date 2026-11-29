@@ -1,5 +1,8 @@
 package frc.lib.subsystems;
 
+import java.util.Optional;
+import java.util.function.Supplier;
+
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -10,8 +13,6 @@ import frc.lib.util.HomingHelper;
 import frc.lib.util.HomingHelper.HomingConfig;
 import frc.lib.util.Util;
 import frc.lib.util.Util.DistanceAngleConverter;
-import java.util.Optional;
-import java.util.function.Supplier;
 
 /** Base subsystem for any subsystem that uses motors for linear position control. */
 public class LinearPositionSubsystem extends MotorSubsystem {
@@ -150,7 +151,7 @@ public class LinearPositionSubsystem extends MotorSubsystem {
       return false;
     }
     Distance targetDistance =
-        converter.toDistance(io.unitType.of(getSetpoint().baseUnits / gearRatio));
+        converter.toDistance(io.unitType.of(io.getSetpointDoubleInUnits() / gearRatio));
     return nearPosition(targetDistance);
   }
 

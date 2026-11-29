@@ -190,6 +190,16 @@ public class AngularPositionSubsystem extends MotorSubsystem {
   }
 
   /**
+   * Builds a position Setpoint from a target mechanism Angle (accounts for gear ratio).
+   *
+   * @param mechanismPosition Target angle of the mechanism.
+   * @return Setpoint for the target position.
+   */
+  public Setpoint positionSetpoint(Angle mechanismPosition) {
+    return Setpoint.withPositionSetpoint(mechanismPosition.times(gearRatio));
+  }
+
+  /**
    * Enables or disables soft limits.
    *
    * @param enable True to enable, soft to disable.

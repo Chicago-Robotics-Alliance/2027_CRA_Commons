@@ -93,6 +93,7 @@ public class VelocitySubsystem extends MotorSubsystem {
     return distanceAngleConverter.get().toLinearVelocity(getVelocity());
   }
 
+
   /**
    * Gets whether or not the subsystem is within an acceptable threshold of a provided velocity.
    *
@@ -141,6 +142,16 @@ public class VelocitySubsystem extends MotorSubsystem {
     }
     return Setpoint.withVelocitySetpoint(
         distanceAngleConverter.get().toAngularVelocity(velocity).times(gearRatio));
+  }
+
+  /**
+   * Helper method to create a Setpoint with a target mechanism AngularVelocity (accounts for gear ratio).
+   *
+   * @param mechanismVelocity Target angular velocity of the mechanism.
+   * @return The created setpoint.
+   */
+  public Setpoint angularVelocitySetpoint(AngularVelocity mechanismVelocity) {
+    return Setpoint.withVelocitySetpoint(mechanismVelocity.times(gearRatio));
   }
 
   /**
